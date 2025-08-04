@@ -1,0 +1,151 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            background-image: url("D:/VS code/App/Longfin mane/P1/wall1.jpg");
+            background-repeat: repeat-x;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .photo-wall {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 32px;
+            padding: 0 40px;
+            box-sizing: border-box;
+            margin: 40px 0;
+        }
+
+        .photo-item {
+            aspect-ratio: 1/1;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background: #fff;
+        }
+
+        .photo-item img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 99;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 80vw;
+            max-height: 80vh;
+            margin: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        h1 {
+            font-style: italic;
+            transform: skewX(-20deg);
+        }
+
+        .Han {
+            text-align: right;
+            font-style: italic;
+            transform: skewX(-20deg);
+            width: 450px;
+        }
+
+        @media (max-width: 900px) {
+            .photo-wall {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(6, 1fr);
+                gap: 16px;
+                padding: 0 10px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .photo-wall {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(12, 1fr);
+                gap: 10px;
+                padding: 0 2px;
+            }
+        }
+    </style>
+    <title>风不会吹走的</title>
+</head>
+
+<body>
+    <h1>我的记忆力像鱼一样</h1>
+    <h1>但我仍记得所爱的你</h1>
+    <p class="Han">————HanboGe-1223</p>
+    <div class="photo-wall">
+        <div class="photo-item"><img src="P1/img1.jpg" alt="照片1"></div>
+        <div class="photo-item"><img src="P1/img2.jpg" alt="照片2"></div>
+        <div class="photo-item"><img src="P1/img3.jpg" alt="照片3"></div>
+        <div class="photo-item"><img src="P1/img4.jpg" alt="照片4"></div>
+        <div class="photo-item"><img src="P1/img5.jpg" alt="照片5"></div>
+        <div class="photo-item"><img src="P1/img6.jpg" alt="照片6"></div>
+        <div class="photo-item"><img src="P1/img7.jpg" alt="照片7"></div>
+        <div class="photo-item"><img src="P1/img8.jpg" alt="照片8"></div>
+        <div class="photo-item"><img src="P1/img9.jpg" alt="照片9"></div>
+        <div class="photo-item"><img src="P1/img10.jpg" alt="照片10"></div>
+        <div class="photo-item"><img src="P1/img11.jpg" alt="照片11"></div>
+        <div class="photo-item"><img src="P1/img12.jpg" alt="照片12"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modal-img">
+    </div>
+    <script>
+        function showModal(src) {
+            document.getElementById('modal-img').src = src;
+            document.getElementById('modal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        document.querySelectorAll('.photo-item img').forEach(img => {
+            img.onclick = () => showModal(img.src);
+        });
+    </script>
+</body>
+
+</html>

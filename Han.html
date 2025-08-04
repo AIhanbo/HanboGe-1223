@@ -1,0 +1,131 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            background-image: url("p/wall.jpg");
+            background-repeat: repeat-x;
+            background-size: cover;
+
+
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .vodeo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .vodeo-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vodeo-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(167, 87, 87, 0.014);
+            backdrop-filter: blur(1.5px);
+            z-index: 1;
+        }
+
+        .vodeo-card img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .vodeo-card:hover {
+            transform: scale(1.05);
+        }
+
+        .vodeo-thumbnail {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .vodeo-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            padding: 10px;
+            font-size: 18px;
+            text-align: center;
+            color: chartreuse;
+            pointer-events: none;
+
+        }
+
+
+        h1 {
+            color: rgb(117, 215, 168);
+            text-align: center;
+            /**/
+        }
+
+        p {
+            color: rgba(3, 1, 21, 0.377);
+            text-align: center;
+            /**/
+        }
+    </style>
+
+
+    <title>HanBoGe-1223</title>
+</head>
+
+<body>
+    <h1>韩波鸽！</h1>
+    <i>
+        <p>韩波鸽不是一个简单的昵称</p>
+        <p>而是对改变我人生事物的简写</p>
+        <p>让我们对路亚热爱下去吧！</p>
+    </i>
+    <div class="vodeo-grid">
+        <div class="vodeo-card" onclick="window.location.href='https://www.4399.com/'">
+            <img src="p/wall1.jpg" alt="图片缩略图" class="vodeo-thumbnail">
+            <div class="vodeo-title">看！是马口哎</div>
+        </div>
+        <div class="vodeo-card" onclick="window.location.href='https://www.bilibili.com/'">
+            <img src="p/wall2.jpg" alt="图片缩略图" class="vodeo-thumbnail">
+            <div class="vodeo-title">嘴一个？</div>
+        </div>
+        <div class="vodeo-card" onclick="window.location.href='https://www.baidu.com/'">
+            <img src="p/wall3.jpg" alt="视频攻略哎" class="vodeo-thumbnail">
+            <div class="vodeo-title">新手装备选择啊~</div>
+        </div>
+        <div class="vodeo-card" onclick="window.location.href='Longfin mane/Longfin mane.html'">
+            <img src="p/wall4.jpg" alt="图片缩略图" class="vodeo-thumbnail">
+            <div class="vodeo-title">路亚美好时光</div>
+        </div>
+    </div>
+</body>
+
+</html>
